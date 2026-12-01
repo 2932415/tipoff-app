@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipoff · Basketball team manager</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main id="login" class="login hide">
+  <h1>Tipoff</h1>
+  <p class="muted">Sign in to see your team’s schedule and roster.</p>
+  <label for="email">Email</label>
+  <input id="email" type="email" autocomplete="username">
+  <label for="pass">Password</label>
+  <input id="pass" type="password" autocomplete="current-password">
+  <p class="err" id="loginErr" role="alert"></p>
+  <button class="btn primary" id="loginBtn">Log in</button>
+  <p class="note" id="mode"></p>
+</main>
+
+<div id="app" class="hide">
+  <header class="top">
+    <span class="brand">Tipoff</span>
+    <nav role="tablist">
+      <button role="tab" id="tabD" aria-selected="true">Dashboard</button>
+      <button role="tab" id="tabE" aria-selected="false">Schedule</button>
+      <button role="tab" id="tabP" aria-selected="false">Roster</button>
+    </nav>
+    <span class="who"><span id="who"></span><button class="link" id="logout">Log out</button></span>
+  </header>
+  <main id="view" class="page"></main>
+</div>
+
+<dialog id="dlg"></dialog>
+<div id="toast" class="toast hide" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
