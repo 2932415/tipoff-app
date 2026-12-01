@@ -1,3 +1,4 @@
+
 const KEY = "tipoff_data_v2", SKEY = "tipoff_local_session";
 const CFG = window.CONFIG || {};
 const remote = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase);
@@ -13,7 +14,7 @@ const TYPES = {
   recovery: { label: "Recovery", dur: 30 }, meal: { label: "Meal", dur: 45 } };
 const STATS = [["pts", "Pts"], ["reb", "Reb"], ["ast", "Ast"], ["stl", "Stl"], ["blk", "Blk"]];
 const ATT = [["", "Not recorded"], ["present", "Present"], ["late", "Late"], ["absent", "Absent"]];
-const AVC = ["#8a1c2b", "#e0782b", "#3b6fb6", "#3f8f5a", "#7b5ea7", "#2a9d8f", "#c2577a", "#5f6b7a"];
+const AVC = ["#1e6b45", "#e0782b", "#3b6fb6", "#b3263a", "#7b5ea7", "#2a9d8f", "#c2577a", "#5f6b7a"];
 let db, user, tab = "dash", sel, prof = null, memSes = null;
 
 // helpers
@@ -59,13 +60,13 @@ const ICONS = {
   ball: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3 3 3 10 0 13M18 5.5c-3 3-3 10 0 13"/>',
   star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>' };
 const ic = k => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
-const ballSvg = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e0782b"/><g fill="none" stroke="#7a1a28" stroke-width="2.2"><circle cx="20" cy="20" r="18"/><path d="M2 20h36M20 2v36M8 7c6 5 6 21 0 26M32 7c-6 5-6 21 0 26"/></g></svg>`;
+const ballSvg = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e0782b"/><g fill="none" stroke="#5a3214" stroke-width="2.2"><circle cx="20" cy="20" r="18"/><path d="M2 20h36M20 2v36M8 7c6 5 6 21 0 26M32 7c-6 5-6 21 0 26"/></g></svg>`;
 const logoHtml = ballSvg + "<span>Tip<b>off</b></span>";
 const courtSvg = `<svg viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
   <rect x="10" y="10" width="380" height="300" rx="6"/><rect x="140" y="10" width="120" height="150"/>
   <circle cx="200" cy="160" r="45"/><path d="M60 10v80a140 140 0 0 0 280 0V10"/><path d="M175 32h50"/>
   <circle cx="200" cy="46" r="11"/><path d="M140 310a60 60 0 0 1 120 0"/>
-  <g transform="translate(262 196)"><circle r="30" fill="#e0782b" stroke="none"/><g stroke="#7a1a28" stroke-width="2.5"><circle r="30"/><path d="M-30 0h60M0-30v60M-20-22c10 8 10 36 0 44M20-22c-10 8-10 36 0 44"/></g></g></svg>`;
+  <g transform="translate(262 196)"><circle r="30" fill="#e0782b" stroke="none"/><g stroke="#5a3214" stroke-width="2.5"><circle r="30"/><path d="M-30 0h60M0-30v60M-20-22c10 8 10 36 0 44M20-22c-10 8-10 36 0 44"/></g></g></svg>`;
 const restSvg = `<svg viewBox="0 0 160 110" fill="none" stroke="#c9bfb0" stroke-width="3" stroke-linecap="round">
   <path d="M10 95h140"/><path d="M30 95V70h100v25M30 70l10-14h80l10 14"/>
   <g transform="translate(80 38)"><circle r="20" fill="#f0c9a6" stroke="#e0782b"/><path d="M-20 0h40M0-20v40M-13-15c7 6 7 24 0 30M13-15c-7 6-7 24 0 30" stroke="#e0782b" stroke-width="2"/></g></svg>`;
@@ -144,7 +145,7 @@ function sampleData() {
     [-4, "Team photos next Wednesday after practice. Wear the home jersey and bring your warm-up top."],
     [-9, "Remember to log your sleep and water intake in the shared sheet before Friday."]];
   const announcements = ann.map(([o, text]) => ({ id: uid(), date: addDays(today(), o), text }));
-  return { team: { name: "Lady Hawks", season: "2026-27", coach: "Coach Taylor" }, players, events, announcements };
+  return { team: { name: "Vikings", season: "2026-27", coach: "Coach Taylor" }, players, events, announcements };
 }
 
 // stats
