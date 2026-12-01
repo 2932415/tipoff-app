@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 :root {
-  --ink: #1c211e; --muted: #66706a; --line: #dfe6e0; --bg: #f3f6f3; --card: #fff;
-  --accent: #1e6b45; --accent-dark: #154d32; --orange: #e0782b; --soft: #e8f0ea;
+  --ink: #1f1d1b; --muted: #706b64; --line: #e7e2d9; --bg: #f7f4ee; --card: #fff;
+  --accent: #8a1c2b; --accent-dark: #6d1522; --orange: #e0782b; --soft: #f3ece3;
   --win: #2f8a57; --loss: #b3263a;
   --c-practice: #3f8f5a; --c-game: #b3263a; --c-shooting: #e0782b; --c-lift: #3b6fb6;
   --c-film: #7b5ea7; --c-meeting: #6b7684; --c-recovery: #2a9d8f; --c-meal: #d9a032;
@@ -111,7 +111,7 @@ svg.i { width: 15px; height: 15px; vertical-align: -2px; flex: none; }
 /* roster */
 .roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
 .pcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; cursor: pointer; transition: transform .12s, box-shadow .12s; position: relative; overflow: hidden; }
-.pcard:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20, 50, 30, .1); }
+.pcard:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(60, 40, 20, .08); }
 .pcard .num { position: absolute; right: 12px; top: -6px; font-size: 4.2rem; font-weight: 900; color: var(--soft); line-height: 1; }
 .pcard .who2 { display: flex; gap: 12px; align-items: center; position: relative; }
 .pcard .nm { font-weight: 700; font-size: 1.1rem; }
@@ -133,14 +133,14 @@ th.r, td.r { text-align: right; }
 /* schedule */
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 4px 0 14px; }
 .days button { font: inherit; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 8px 4px; cursor: pointer; color: var(--ink); }
-.days button:hover { border-color: #b9c6bc; }
+.days button:hover { border-color: #cfc6b8; }
 .days .dw { display: block; font-size: .8rem; color: var(--muted); }
 .days .dn { display: block; font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
 .days .de { display: block; font-size: .76rem; color: var(--muted); }
 .days .dots { display: flex; gap: 3px; justify-content: center; height: 7px; margin-top: 4px; }
 .days .dots i { width: 6px; height: 6px; border-radius: 50%; }
-.days button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.days button[aria-pressed="true"] .dw, .days button[aria-pressed="true"] .de { color: #cfe0d4; }
+.days button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.days button[aria-pressed="true"] .dw, .days button[aria-pressed="true"] .de { color: #d8d2c8; }
 .days button.today .dn { color: var(--accent); }
 .days button.today[aria-pressed="true"] .dn { color: #fff; }
 .ctrl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 16px; }
@@ -166,13 +166,13 @@ th.r, td.r { text-align: right; }
 
 /* forms and dialogs */
 label { display: block; margin: 12px 0 4px; font-weight: 600; font-size: .92rem; }
-input, select, textarea { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid #c9d3cb; border-radius: 8px; background: #fff; color: var(--ink); }
+input, select, textarea { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid #d6cfc4; border-radius: 8px; background: #fff; color: var(--ink); }
 textarea { min-height: 70px; resize: vertical; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .err { color: var(--loss); min-height: 1.4em; margin: 8px 0 0; }
 dialog { border: 0; border-radius: 16px; padding: 24px; width: min(480px, 94vw); max-height: 92vh; overflow: auto; color: var(--ink); box-shadow: 0 20px 60px rgba(0, 0, 0, .25); }
 dialog.wide { width: min(700px, 96vw); }
-dialog::backdrop { background: rgba(20, 35, 25, .45); }
+dialog::backdrop { background: rgba(31, 29, 27, .45); }
 .dacts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
 .tbl input { width: 62px; padding: 4px 6px; }
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 9px 18px; border-radius: 10px; z-index: 20; }
