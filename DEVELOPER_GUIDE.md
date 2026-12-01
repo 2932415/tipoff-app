@@ -71,6 +71,9 @@ The JSON document in `app_state.data` looks like this:
 ```json
 {
   "team": { "name": "Lady Hawks", "season": "2026-27", "coach": "Coach Taylor" },
+  "announcements": [
+    { "id": "lx3k9b7c", "date": "2026-11-30", "text": "Team photos on Wednesday." }
+  ],
   "players": [
     { "id": "p4", "name": "Emma Carter", "number": 4, "position": "Point guard" }
   ],
@@ -86,6 +89,7 @@ The JSON document in `app_state.data` looks like this:
       "opponent": "Uptown Hawks",
       "venue": "Home",
       "departure": "",
+      "notes": "Wear home whites",
       "attendance": { "p4": "present" },
       "stats": { "p4": { "pts": 12, "reb": 5, "ast": 3, "stl": 1, "blk": 0 } },
       "ourScore": 64,
@@ -97,7 +101,8 @@ The JSON document in `app_state.data` looks like this:
 
 - Dates are `YYYY-MM-DD` and times are `HH:MM` (24 hours), in the browser's local time.
 - `duration` is in minutes.
-- `opponent`, `venue` and `departure` are used only for games.
+- `opponent`, `venue` and `departure` are used only for games. `notes` is optional for any event.
+- `announcements` holds the team board. Older data without this field still works.
 - `attendance` is used only for practices and games. Values are `present`, `late` or `absent`.
 - `stats`, `ourScore` and `oppScore` are used only for games. A game has a result when `ourScore` is a number.
 
@@ -105,14 +110,15 @@ The JSON document in `app_state.data` looks like this:
 
 | Section | Main functions | What it does |
 |---|---|---|
-| constants | `POS`, `TYPES`, `STATS`, `ATT` | Positions, event types with default durations, stat columns, attendance options |
-| helpers | `esc`, `iso`, `parse`, `addDays`, `toMin`, `fmtT`, `when`, `isPast` | Escaping and date/time utilities |
+| constants | `POS`, `TYPES`, `STATS`, `ATT`, `AVC` | Positions, event types with default durations, stat columns, attendance options, avatar colors |
+| helpers | `esc`, `iso`, `parse`, `addDays`, `toMin`, `fmtT`, `when`, `isPast`, `av` | Escaping, date/time utilities and player avatars |
+| icons and drawings | `ICONS`, `ic`, `ballSvg`, `courtSvg`, `restSvg`, `jerseySvg` | Inline SVG icons, the logo and illustrations |
 | database | `load`, `save`, `getUser` | Read and write the data and get the logged-in user, in either mode |
 | sample data | `sampleData` | Generates a realistic season for testing |
-| stats | `agg`, `avg`, `attRate`, `record` | Totals, averages, attendance rates and win–loss record |
+| stats | `agg`, `avg`, `attRate`, `attCount`, `wl`, `teamPpg` | Totals, averages, attendance, win–loss record and team points per game |
 | login and tabs | `start`, `doLogin`, `nav`, `render` | Login flow and tab switching |
 | form dialog | `form` | Generic form builder used by the team, player and event forms |
-| dashboard | `renderDash`, `teamForm` | Dashboard view |
+| dashboard | `renderDash`, `teamForm`, `postForm` | Dashboard view and team board |
 | roster | `renderPlayers`, `renderProfile`, `playerForm`, `delPlayer` | Roster and player profiles |
 | schedule | `renderSchedule`, `eventForm` | Day view and event form |
 | attendance and results | `attForm`, `gameForm` | Attendance and game result dialogs |
@@ -123,13 +129,13 @@ All user text is passed through `esc()` before it is inserted into the page, to 
 
 ## Common changes
 
-**Add an event type**: add an entry to `TYPES` in app.js with a label and a default duration. To track attendance for it, add it to the `tracked()` function.
+**Add an event type**: add an entry to `TYPES` in app.js with a label and a default duration, and a color variable `--c-<type>` at the top of styles.css. To track attendance for it, add it to the `tracked()` function.
 
 **Add a stat**: add a pair to `STATS`, for example `["tov", "TO"]`. The result form, profile and game log use this list, so they update automatically.
 
 **Add a position**: add it to `POS`.
 
-**Change the colors**: edit the variables at the top of styles.css. `--accent` is the main color.
+**Change the colors**: edit the variables at the top of styles.css. `--accent` is the main color, `--orange` the second one, and `--c-<type>` the color of each event type.
 
 ## Deployment
 
@@ -147,7 +153,6 @@ The `anon` key in `config.js` is meant to be public. It is safe in a public repo
 ## Ideas for future work
 
 - Players confirm whether they will attend an event.
-- Announcement board for coaches.
 - Monthly calendar view.
 - Contact details for players.
 - Live stat entry during a game.

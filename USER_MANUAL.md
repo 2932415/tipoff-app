@@ -30,21 +30,27 @@ The app has three tabs at the top: **Dashboard**, **Schedule** and **Roster**.
 
 The dashboard gives a quick overview of the team.
 
-- **Header**: team name, season, head coach and win–loss record.
-- **Needs attention**: reminders. Coaches see past games with no final score and past sessions with no attendance. Players see their attendance rate. Both see when the next game is (if it is within a week), the departure time for away games, and how many events there are today.
-- **Coming up**: the next six events. Click a date to open that day in the schedule.
-- **Next game**: opponent, date, time, home or away, location and departure time.
-- **Last game**: the final score of the most recent game.
-- **Team leaders**: the leaders in points, rebounds and assists per game.
+- **Banner**: team name, season and head coach.
+- **Summary tiles**: win–loss record, win rate, points per game and attendance. Coaches see the team figures; players see their own points and attendance.
+- **Next game**: opponent, home or away, date, time, location, bus departure time and a countdown in days.
+- **Needs attention**: reminders. Coaches see past games with no final score and past sessions with no attendance. Everyone sees when the next game is, if it is within a week.
+- **Today**: today's events in order. Click one to open the schedule.
+- **Team board**: updates from the coach, newest first.
+- **Team leaders**: the leaders in points, rebounds, assists and steals per game.
+- **Recent results**: the last six games, with wins in green and losses in red.
 - **Attendance**: the team's attendance rate for practices and games.
 
 Coaches can click **Edit team** to change the team name, season and head coach.
+
+### Team board (coach)
+
+Click **Post update**, write the message and click **Save**. To remove an update, click **Delete** next to it.
 
 When the roster is empty, coaches see a link to load sample data. This is useful for trying the app, but it should not be used once the real team is set up.
 
 ## Roster
 
-The roster lists every player by jersey number, with name and position.
+The roster shows a card for each player, ordered by jersey number, with her position, points, rebounds and assists per game, and attendance rate.
 
 ### Adding a player (coach)
 
@@ -60,11 +66,13 @@ Click **Edit** or **Delete** next to the player. Deleting a player also deletes 
 
 ### Player profile
 
-Click a player's name to open her profile. It shows:
+Click a player's card to open her profile. It shows:
 
-- position, attendance rate and games played
-- averages per game for points, rebounds, assists, steals and blocks
-- a game log with her stats in each game
+- her jersey, number, position and games played
+- averages per game for points, rebounds, assists and steals
+- a chart of her points in the last ten games
+- her attendance: present, late and absent
+- a game log with the result and her stats in each game
 
 Click **Back to roster** to return.
 
@@ -74,19 +82,31 @@ The schedule shows one day at a time, with every event for that day in order.
 
 ### Moving between days
 
-- Click a day in the week bar. The number in brackets is how many events that day has.
-- Use **Previous day**, **Today** and **Next day**.
+- Click a day in the week bar. Each day shows how many events it has, with a colored dot for each type.
+- Use **Previous week**, **Previous day**, **Today**, **Next day** and **Next week**.
 - Pick any date with the date box.
 
-Each event shows its start and end time, its length, its type, the location and, for away games, the time the team leaves.
+Each event is a card with a colored bar for its type, its start and end time, its length, the location, any notes from the coach and, for away games, the time the bus leaves. Past games also show the final score.
+
+| Color | Type |
+|---|---|
+| Green | Practice |
+| Red | Game |
+| Orange | Shooting |
+| Blue | Lift |
+| Purple | Film |
+| Gray | Meeting |
+| Teal | Recovery |
+| Yellow | Meal |
 
 ### Adding an event (coach)
 
 1. Click **Add event**.
 2. Choose the type: Practice, Game, Shooting, Lift, Film, Meeting, Recovery or Meal. The duration is filled in with a typical value, which you can change.
 3. Fill in the date, start time, duration and location. For anything other than a game you can add a title.
-4. For a game, enter the opponent, choose Home or Away and, if needed, the departure time.
-5. Click **Save**.
+4. For a game, enter the opponent, choose Home or Away and, if needed, the bus departure time.
+5. Add notes if you want, for example "Bring white jerseys".
+6. Click **Save**.
 
 To change or remove an event, click **Edit** or **Delete** next to it.
 

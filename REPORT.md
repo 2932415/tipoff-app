@@ -33,8 +33,8 @@ Basketball teams have a lot to organize: practices, games, lifting sessions, fil
 | 7 | Games Management | Games with opponent, home or away, location, departure time and final score |
 | 8 | Attendance Tracking | Present, late or absent for each player at practices and games |
 | 9 | Player Statistics | Points, rebounds, assists, steals and blocks per game, with per-game averages |
-| 10 | Dashboard | Reminders, upcoming events, next and last game, team leaders and attendance |
-| 11 | Schedule / Calendar | Day view with a week bar, navigation between days and a date picker |
+| 10 | Dashboard | Summary tiles, next game with countdown, reminders, today's events, team board, team leaders, recent results and attendance |
+| 11 | Schedule / Calendar | Day view with a color-coded card for each event and a week bar, plus navigation by day or week and a date picker |
 | 12 | Database | Supabase (PostgreSQL), with a local mode for testing |
 
 ## 4. Technologies
@@ -53,6 +53,8 @@ Basketball teams have a lot to organize: practices, games, lifting sessions, fil
 
 **Security in the database.** The interface hides the edit buttons from players, but the real protection is in Supabase's row level security rules: only coaches can change data, and only users with a profile can read it.
 
+**Visual design.** The app has its own logo, simple basketball illustrations and one color per event type, so the schedule can be read at a glance. Players are shown as cards with their jersey number, and profiles include a points chart.
+
 **Mobile friendly.** The layout adapts to small screens, since players will mostly use the app on their phones.
 
 ## 6. Development process
@@ -61,7 +63,7 @@ We worked in three phases.
 
 1. **Phase 1, first demo (October 29).** Login, player management, event management and saving data in the browser.
 2. **Phase 2.** Day view schedule with more event types, the dashboard, game results, attendance and stats.
-3. **Phase 3, final version.** Coach and player roles, real accounts and a shared database with Supabase, input validation, a simpler design, and documentation.
+3. **Phase 3, final version.** Coach and player roles, real accounts and a shared database with Supabase, input validation, a team board, a more visual design, and documentation.
 
 After the first demo we simplified the interface. We removed some fields and kept the screens close to what a coach needs day to day.
 
@@ -90,7 +92,6 @@ We tested the app by hand with a coach account and a player account. The main te
 ## 9. Future work
 
 - Players confirm in advance whether they will attend an event.
-- An announcement board for the coach.
 - A monthly calendar view.
 - Contact details for each player.
 - Live stat entry during games.
