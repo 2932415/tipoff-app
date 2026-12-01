@@ -70,7 +70,7 @@ The JSON document in `app_state.data` looks like this:
 
 ```json
 {
-  "team": { "name": "Lady Hawks", "season": "2026-27", "coach": "Coach Taylor" },
+  "team": { "name": "Vikings", "season": "2026-27", "coach": "Coach Taylor" },
   "announcements": [
     { "id": "lx3k9b7c", "date": "2026-11-30", "text": "Team photos on Wednesday." }
   ],
