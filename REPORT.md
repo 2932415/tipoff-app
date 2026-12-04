@@ -1,7 +1,7 @@
 # Tipoff: project report
 
 Course: COURSE NAME
-Team members: NAME 1, NAME 2, NAME 3
+Author: YOUR NAME
 Date: December 3, 2026
 
 Repository: https://github.com/2932415/tipoff-app
@@ -49,7 +49,7 @@ Basketball teams have a lot to organize: practices, games, lifting sessions, fil
 
 **Day view for the schedule.** Players mostly want to know what they have today and when. The schedule opens on today's date and lists each event with its start time, end time and length. A week bar shows how busy each day is.
 
-**Simple data structure.** All team data is stored as one JSON document in the database. This kept the code simple and let us build the features quickly. The downside is explained in section 8.
+**Simple data structure.** All team data is stored as one JSON document in the database. This kept the code simple and let me build the features quickly. The downside is explained in section 8.
 
 **Security in the database.** The interface hides the edit buttons from players, but the real protection is in Supabase's row level security rules: only coaches can change data, and only users with a profile can read it.
 
@@ -59,17 +59,17 @@ Basketball teams have a lot to organize: practices, games, lifting sessions, fil
 
 ## 6. Development process
 
-We worked in three phases.
+I worked in three phases.
 
 1. **Phase 1, first demo (October 29).** Login, player management, event management and saving data in the browser.
 2. **Phase 2.** Day view schedule with more event types, the dashboard, game results, attendance and stats.
 3. **Phase 3, final version.** Coach and player roles, real accounts and a shared database with Supabase, input validation, a team board, a more visual design, and documentation.
 
-After the first demo we simplified the interface. We removed some fields and kept the screens close to what a coach needs day to day.
+After the first demo I simplified the interface. I removed some fields and kept the screens close to what a coach needs day to day.
 
 ## 7. Testing
 
-We tested the app by hand with a coach account and a player account. The main test cases were:
+I tested the app by hand with a coach account and a player account. The main test cases were:
 
 | Test | Expected result |
 |---|---|
@@ -99,4 +99,4 @@ We tested the app by hand with a coach account and a player account. The main te
 
 ## 10. Conclusion
 
-Tipoff covers the twelve functions we planned. A coach can set up the team, plan the schedule, record attendance and stats, and see everything important on the dashboard. Players can check their schedule and progress from any device. Building it in phases let us show a working version early and improve it based on feedback.
+Tipoff covers the twelve functions I planned. A coach can set up the team, plan the schedule, record attendance and stats, and see everything important on the dashboard. Players can check their schedule and progress from any device. Building it in phases let me show a working version early and improve it based on feedback.
