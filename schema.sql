@@ -12,6 +12,10 @@ create table app_state (
   data jsonb not null          -- all the team data
 );
 
+grant usage on schema public to authenticated;
+grant select on profiles to authenticated;
+grant select, insert, update on app_state to authenticated;
+
 alter table profiles enable row level security;
 alter table app_state enable row level security;
 
